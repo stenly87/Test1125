@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:TestApplication.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="TestApplication.Views.TestWindow"
+        x:DataType="viewModels:TestWindowViewModel"
+        Title="TestWindow">
+    <Grid ColumnDefinitions="* *" RowDefinitions="* Auto">
+        <ListBox ItemsSource="{Binding Questions}"
+                 SelectedItem="{Binding SelectedQuestion}"
+                 DisplayMemberBinding="{Binding Question_Text}"/>
+        <StackPanel Grid.Column="1">
+            <TextBlock Text="{Binding SelectedQuestion.Question_Text}"/>
+            <RadioButton IsChecked="{Binding SelectA}" Content="{Binding SelectedQuestion.Option_a}"/>
+            <RadioButton IsChecked="{Binding SelectB}" Content="{Binding SelectedQuestion.Option_b}"/>
+            <RadioButton IsChecked="{Binding SelectC}" Content="{Binding SelectedQuestion.Option_c}"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" 
+                    Grid.ColumnSpan="2" 
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+            <Button Content="Назад" Command="{Binding PreviousCommand}"/>
+            <Button Content="Вперед" Command="{Binding NextCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>
