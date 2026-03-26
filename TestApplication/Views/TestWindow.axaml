@@ -23,6 +23,9 @@
                     Orientation="Horizontal">
             <Button Content="Назад" Command="{Binding PreviousCommand}"/>
             <Button Content="Вперед" Command="{Binding NextCommand}"/>
+            <Button Content="Завершить"
+                    IsVisible="{Binding AllAnswerDone}"
+                    Command="{Binding EndTestCommand}"/>
         </StackPanel>
     </Grid>
 </Window>

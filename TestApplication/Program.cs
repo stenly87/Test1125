@@ -34,6 +34,7 @@ sealed class Program
                 s.AddTransient<TestWindowViewModel>();
                 s.AddTransient<TestWindow>();
                 s.AddTransient<QuestionRepository>();
+                s.AddTransient<ResultRepository>();
             }).
             Build();
         BuildAvaloniaApp(host.Services)

@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:TestApplication.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="TestApplication.Views.ResultWindow"
+        x:DataType="viewModels:ResultWindowViewModel"
+        Title="Результаты тестирования">
+    <StackPanel>
+        <Label Content="{Binding Title}"/>
+        <Label Content="{Binding Result.Username}"/>
+        <Label Content="{Binding Result.Score}"/>
+        <Label Content="{Binding Result.Grade}"/>
+        <Label Content="{Binding Result.Date, StringFormat=dd.MM.yyyy}"/>
+    </StackPanel>
+</Window>
